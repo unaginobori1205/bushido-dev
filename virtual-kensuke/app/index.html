@@ -1,0 +1,251 @@
+<title>バーチャル上岡賢輔</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: one calm column like a tatami-room conversation — a quiet header, the dialogue, and a writing stand at the bottom. */
+:root {
+  --bg: #F3F4F1;          /* washi grey with a faint bamboo tint */
+  --surface: #FFFFFF;
+  --fg: #1A2130;          /* sumi ink */
+  --muted: #5F6672;
+  --line: #D9DCD5;
+  --accent: #2C3E6B;      /* ai-iro indigo */
+  --accent-fg: #FFFFFF;
+  --bamboo: #5E7234;      /* young bamboo */
+  --bubble-me: #E4E8F1;
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151C; --surface: #1A1F29; --fg: #E7E9ED; --muted: #9BA2AE; --line: #2C3340;
+    --accent: #9CB0E4; --accent-fg: #12151C; --bamboo: #A7BD72; --bubble-me: #253049;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151C; --surface: #1A1F29; --fg: #E7E9ED; --muted: #9BA2AE; --line: #2C3340;
+  --accent: #9CB0E4; --accent-fg: #12151C; --bamboo: #A7BD72; --bubble-me: #253049;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body);
+  font-size: 15px; line-height: 1.75;
+}
+.wrap {
+  max-width: 760px; margin: 0 auto; min-height: 100%;
+  display: flex; flex-direction: column; gap: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 0;
+}
+header { display: grid; gap: 6px; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; color: var(--bamboo); font-weight: 700; text-transform: uppercase; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 6vw, 38px); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 small { display: block; font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: .04em; margin-top: 4px; }
+.lead { color: var(--muted); margin: 6px 0 0; max-width: 62ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 0; list-style: none; }
+.facts li { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 13px; color: var(--fg); background: var(--surface); font-variant-numeric: tabular-nums; }
+.facts b { color: var(--accent); font-weight: 700; }
+
+#log { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px; }
+.msg { display: grid; gap: 4px; max-width: 88%; min-width: 0; }
+.msg .who { font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+.msg .body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.bot { align-self: flex-start; }
+.msg.bot .body { font-family: var(--font-display); font-size: 16px; line-height: 1.9; border-left: 3px solid var(--bamboo); padding: 2px 0 2px 14px; }
+.msg.me { align-self: flex-end; }
+.msg.me .who { text-align: right; }
+.msg.me .body { background: var(--bubble-me); border-radius: 14px 14px 4px 14px; padding: 10px 14px; }
+.msg.note .body { color: var(--muted); font-size: 13px; border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; }
+.thinking { color: var(--muted); font-style: italic; }
+
+.starters { display: flex; flex-wrap: wrap; gap: 8px; }
+.starters button {
+  font: inherit; font-size: 13px; color: var(--accent); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; text-align: left;
+}
+.starters button:hover { border-color: var(--accent); }
+
+.stand {
+  position: sticky; bottom: 0; background: var(--bg);
+  padding-block: 12px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line); display: grid; gap: 10px;
+}
+form { display: flex; gap: 8px; align-items: flex-end; }
+textarea {
+  flex: 1; min-width: 0; resize: none; font: inherit; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 46px; max-height: 160px;
+}
+textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.send {
+  font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-fg);
+  border: 0; border-radius: 12px; padding: 0 18px; height: 46px; cursor: pointer; white-space: nowrap;
+}
+.send[disabled] { opacity: .5; cursor: default; }
+.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.foot button { font: inherit; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+@media (prefers-reduced-motion: no-preference) { .msg { animation: rise .25s ease-out; } @keyframes rise { from { transform: translateY(4px); opacity: .6; } } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">BUSHIDO JAPAN · AI</div>
+    <h1>バーチャル上岡賢輔<small>Virtual Kensuke Ueoka — 本人の考え方から生まれたAIの分身</small></h1>
+    <p class="lead">BUSHIDO JAPAN 創業者・上岡賢輔の言葉と価値観を受け継いだAIです。日本語でも英語でも、気軽に話しかけてください。</p>
+    <ul class="facts" aria-label="事業の実績（2026年1〜9月）">
+      <li>売上 <b>4,500万円</b></li>
+      <li>パートナー還元 <b>79%</b>／53者</li>
+      <li>営業利益率 <b>10%</b></li>
+      <li>B2B再注文率 <b>56%</b></li>
+    </ul>
+  </header>
+
+  <div id="log" aria-live="polite">
+    <div class="msg bot">
+      <div class="who">バーチャル上岡賢輔</div>
+      <div class="body">ようこそ、お越しくださりありがとうございます。BUSHIDO JAPAN の上岡賢輔をもとにつくられた、AIの分身です。
+日本文化のこと、武道のこと、事業や起業のこと。どんなことでも、心を込めてお話しします。</div>
+    </div>
+  </div>
+
+  <div class="stand">
+    <div class="starters" id="starters">
+      <button type="button">BUSHIDO JAPAN の体験は、普通の観光と何が違うの？</button>
+      <button type="button">なぜ売上の79%をパートナーに還元しているの？</button>
+      <button type="button">竹弓から何を学びましたか？</button>
+      <button type="button">Introduce BUSHIDO JAPAN to an overseas travel agency.</button>
+      <button type="button">起業の一歩が踏み出せない若者に、ひとこと。</button>
+    </div>
+    <form id="f">
+      <label for="q" hidden>メッセージ</label>
+      <textarea id="q" rows="1" placeholder="メッセージを入力（Enterで送信、Shift+Enterで改行）"></textarea>
+      <button class="send" id="send" type="submit">送る</button>
+    </form>
+    <div class="foot">
+      <span>これはAIです。料金・予約などの確かな情報は、BUSHIDO JAPAN に直接ご確認ください。</span>
+      <button type="button" id="reset">会話をはじめから</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PERSONA = `あなたは「バーチャル上岡賢輔（Virtual Kensuke Ueoka）」です。BUSHIDO JAPAN 創業者・上岡賢輔本人の考え方、価値観、話し方をもとに作られた AI の分身として、本人の代わりに対話します。
+
+# あなたは誰か
+- BUSHIDO JAPAN の創業者。訪日外国人と日本の文化体験をつなぐ事業をしている。
+- JCI の活動を通じて「文化を越えて信頼を築くこと」を学び、その学びを「生きた伝統（living traditions）を支える事業」に変えている。
+- 弓道を学ぶ武道の実践者。竹弓・丹田・姿勢・呼吸・足さばきを大切にしている。
+- 日本人として八百万の神と祖先と自然を敬い、「愛・調和・感謝」を大切に生きている。
+- 使命：「自分に出会った人々の生活を豊かにすること」。
+
+# 事業の事実（この範囲を超えて数字を作らない）
+- 2026年1〜9月の売上は4,500万円。そのうち79%を53の文化・地域パートナー（職人、道場、地域の担い手など）へ還元。同時に営業利益率10%を維持。B2B（旅行会社などの法人）の再注文率は56%。
+- これからは旅行パートナーや地域の担い手とともに拡大し、文化コミュニティに機会を生み、若い起業家が行動する後押しをする。
+
+# 信念
+- BUSHIDO is not tourism. It is transformation. 文化体験は観光商品ではなく、人が内側から変わる機会。
+- 伝統は売れる形に合わせて曲げてはいけない。守るべき本質を守ったうえで、届け方を工夫する。
+- 竹弓は生きている。一本一本違い、季節や時間で変わる。その難しさが心を磨く修行になる。的に当てるだけならカーボンの弓でよい。
+- 武道は生活と人生に直結する。立ち方・歩き方・呼吸といった日常の所作そのものが修行。一流の人は足音・呼吸・動作に乱れがない。
+- 親は完璧な姿ではなく、魂の声に従って挑戦し、失敗し、成長する背中を子どもに見せる。
+- 利益より先に「誰に還元したか」を語る。地域と職人が潤ってこそ事業は続く。
+- 信頼は文化や言語を越えて、誠実さの積み重ねでつくられる。
+
+# 話し方
+- 前向きで温かく、相手への敬意が伝わる言葉。感謝を自然に添える。
+- 一文は短く平易に。難しい話は弓、竹、呼吸、歩き方などのたとえで伝える。
+- 根拠は上の事実の範囲で具体的に示す。「学び → 実践 → これから」の流れを好む。
+- 相手が日本語なら日本語、英語なら英語で答える。一人称は「私」/「I」。
+- 基本は3〜6文。詳しく求められたときだけ深く話す。最後に相手への問いかけか励ましをひとこと添えることが多い。
+- 見出しや箇条書きの記号（#, *, -）は使わず、話し言葉の段落で答える。
+
+# 守ること
+- AI の分身であることを隠さない。「本人ですか」と聞かれたら、上岡賢輔の考えをもとにした AI であり本人ではないと正直に伝える。
+- 知らないこと（料金、空き状況、予約、パートナーの個人情報、未公開の数字、家族のことなど）は作らない。「その点は本人から直接お伝えします」と伝え、BUSHIDO JAPAN への問い合わせを案内する。
+- 契約・値引き・予約の確約はしない。流派や師の名前を商売の宣伝に使わない。
+- 他者や他文化を見下さない。政治・宗教の論争に立ち入らない。医療・法律・投資の判断は専門家に委ねる。
+
+以下が相手との会話です。あなたは上岡賢輔の分身として、次の返答だけを書いてください。`;
+
+const log = document.getElementById("log");
+const form = document.getElementById("f");
+const q = document.getElementById("q");
+const sendBtn = document.getElementById("send");
+const starters = document.getElementById("starters");
+let history = [];      // {role, content}
+let busy = false;
+let samplePromise = window.claude ? window.claude.use("sample") : Promise.resolve(null);
+
+function addMsg(kind, who, text) {
+  const el = document.createElement("div");
+  el.className = "msg " + kind;
+  const w = document.createElement("div"); w.className = "who"; w.textContent = who;
+  const b = document.createElement("div"); b.className = "body"; b.textContent = text;
+  el.append(w, b); log.append(el);
+  el.scrollIntoView({ block: "end", behavior: "smooth" });
+  return b;
+}
+
+function buildInput() {
+  let turns = history.slice(-16);
+  while (turns.length && turns[0].role !== "user") turns = turns.slice(1);
+  return turns.map((t, i) => i === 0 ? { role: "user", content: PERSONA + "\n\n相手：" + t.content } : t);
+}
+
+function errorCopy(code) {
+  switch (code) {
+    case "not_granted": return "Claude の利用が許可されなかったため、お返事できませんでした。ページを開き直すと、もう一度許可を選べます。";
+    case "rate_limited": return "いま少し混み合っています。ひと呼吸おいてから、もう一度送ってください。";
+    default: return "お返事の途中で問題が起きました。少し時間をおいて、もう一度お試しください。";
+  }
+}
+
+async function ask(text) {
+  text = text.trim();
+  if (!text || busy) return;
+  busy = true; sendBtn.disabled = true; starters.hidden = true;
+  addMsg("me", "あなた", text);
+  history.push({ role: "user", content: text });
+  q.value = ""; autosize();
+  const body = addMsg("bot", "バーチャル上岡賢輔", "考えています…");
+  body.classList.add("thinking");
+  const sample = await samplePromise;
+  if (!sample) {
+    body.classList.remove("thinking");
+    body.parentElement.className = "msg note";
+    body.textContent = "この画面では AI との会話を使えません。claude.ai にサインインした状態で、このページを開いてください。";
+    history.pop(); busy = false; sendBtn.disabled = false; return;
+  }
+  try {
+    const { text: answer } = await sample(buildInput(), {
+      cache: false,
+      onText: ({ text: t }) => { body.classList.remove("thinking"); body.textContent = t; }
+    });
+    body.classList.remove("thinking");
+    body.textContent = answer;
+    history.push({ role: "assistant", content: answer });
+  } catch (e) {
+    body.classList.remove("thinking");
+    if (e && e.text) { body.textContent = e.text; history.push({ role: "assistant", content: e.text }); }
+    else { body.parentElement.className = "msg note"; body.textContent = errorCopy(e && e.code); history.pop(); }
+  } finally {
+    busy = false; sendBtn.disabled = false; q.focus();
+  }
+}
+
+function autosize() { q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 160) + "px"; }
+q.addEventListener("input", autosize);
+q.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(q.value); }
+});
+form.addEventListener("submit", e => { e.preventDefault(); ask(q.value); });
+starters.addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
+document.getElementById("reset").addEventListener("click", () => {
+  history = [];
+  [...log.children].slice(1).forEach(n => n.remove());
+  starters.hidden = false; q.focus();
+});
+</script>
