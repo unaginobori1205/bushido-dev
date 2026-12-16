@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>電話、かける？かけない？ 昭和と令和の「礼儀」のちがい</title>
+<style>
+@font-face{font-family:"MR";src:url(fonts/MPLUSRounded1c-Medium.ttf);font-weight:500}
+@font-face{font-family:"MR";src:url(fonts/MPLUSRounded1c-Bold.ttf);font-weight:700}
+@font-face{font-family:"MR";src:url(fonts/MPLUSRounded1c-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:"MR";src:url(fonts/MPLUSRounded1c-Black.ttf);font-weight:900}
+:root{
+  --bg:#FFF6EA; --cream:#FFFBF4; --peach:#FFE4C8; --orange:#F28C28; --deep:#D9631E;
+  --coral:#F06B5B; --rose:#FBD3C9; --gold:#F7B733; --brown:#5B3A23; --brown2:#8A5A3B;
+  --showa:#E8862A; --reiwa:#E9607A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+body{font-family:"MR","Noto Sans CJK JP",sans-serif;color:var(--brown);font-weight:700}
+.stage{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(1200px 700px at 10% 0%,#FFE9CF 0%,transparent 60%),
+             radial-gradient(1000px 700px at 100% 100%,#FFDCCB 0%,transparent 60%),var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#F4C9A0 2px,transparent 2.5px);
+  background-size:48px 48px;opacity:.28}
+svg.i{width:100%;height:100%;display:block}
+
+/* header */
+.header{position:absolute;left:0;right:0;top:0;height:110px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 64px;z-index:5}
+.brand{display:flex;align-items:center;gap:16px;font-size:26px;color:var(--brown2)}
+.brand .mark{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--orange),var(--coral));
+  color:#fff;padding:11px;box-shadow:0 6px 14px rgba(217,99,30,.3)}
+.steps{display:flex;gap:14px}
+.step{display:flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;background:#fff;
+  font-size:24px;color:#C9A88C;border:3px solid #F3DFC9;transition:none}
+.step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#F3DFC9;color:#fff;font-size:20px}
+.step.on{color:#fff;background:linear-gradient(135deg,var(--orange),var(--coral));border-color:transparent;
+  box-shadow:0 8px 18px rgba(240,107,91,.35)}
+.step.on b{background:#fff;color:var(--deep)}
+.step.done{color:var(--brown2);border-color:var(--peach)}
+.step.done b{background:var(--gold)}
+.topic{font-size:24px;color:var(--brown2);display:flex;align-items:center;gap:10px}
+.topic .ic{width:34px;height:34px;color:var(--orange)}
+.bar{position:absolute;left:0;top:0;height:8px;background:linear-gradient(90deg,var(--gold),var(--orange),var(--coral));z-index:6}
+
+/* scenes */
+.scene{position:absolute;left:0;right:0;top:110px;height:700px;opacity:0;display:flex;align-items:center;justify-content:center}
+.a{will-change:transform,opacity}
+.card{background:var(--cream);border-radius:40px;box-shadow:0 18px 40px rgba(150,80,30,.14);border:4px solid #fff}
+.chip{display:inline-block;padding:8px 26px;border-radius:999px;color:#fff;font-size:30px;font-weight:800;letter-spacing:.06em}
+.h1{font-size:96px;font-weight:900;line-height:1.2;letter-spacing:.02em}
+.h2{font-size:64px;font-weight:900;line-height:1.3}
+.h3{font-size:44px;font-weight:800;line-height:1.4}
+.p{font-size:36px;font-weight:700;line-height:1.5}
+.mark-hl{background:linear-gradient(transparent 60%,#FFD27A 60%);padding:0 6px}
+.center{text-align:center}
+.row{display:flex;align-items:center;justify-content:center}
+.col{display:flex;flex-direction:column;align-items:center}
+
+/* subtitle */
+.sub{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:1680px;min-height:150px;
+  display:flex;align-items:center;justify-content:center;padding:22px 56px;border-radius:32px;
+  background:rgba(91,58,35,.88);color:#fff;font-size:44px;line-height:1.5;text-align:center;font-weight:800;
+  letter-spacing:.02em;z-index:8;word-break:auto-phrase;text-wrap:balance;box-shadow:0 10px 30px rgba(91,58,35,.25);opacity:0}
+.sub::before{content:"";position:absolute;left:28px;top:50%;width:10px;height:60%;transform:translateY(-50%);
+  border-radius:8px;background:linear-gradient(var(--gold),var(--coral))}
+
+/* specific */
+.ring-waves span{position:absolute;border:8px solid var(--orange);border-radius:50%;opacity:0}
+.vs{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange));
+  color:#fff;font-size:60px;font-weight:900;display:grid;place-items:center;box-shadow:0 10px 24px rgba(217,99,30,.35);border:8px solid #fff}
+.era{width:700px;height:560px;padding:40px 44px;display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
+.era .ico{width:170px;height:170px;border-radius:50%;padding:30px;color:#fff}
+.era .quote{font-size:38px;font-weight:800;text-align:center;line-height:1.45;padding:18px 26px;border-radius:24px;width:100%}
+.li{display:flex;align-items:center;gap:22px;font-size:40px;font-weight:800;padding:18px 30px;background:#fff;border-radius:24px;
+  box-shadow:0 8px 18px rgba(150,80,30,.10);width:860px}
+.li .n{flex:none;width:64px;height:64px;border-radius:18px;padding:12px;color:#fff}
+.badge{width:720px;height:380px;padding:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.tool{width:250px;height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:40px;font-weight:900}
+.tool .ti{width:130px;height:130px;border-radius:36px;padding:26px;color:#fff}
+.rulecard{width:760px;height:420px;padding:40px;display:flex;flex-direction:column;align-items:center;gap:20px;position:relative}
+.rulecard .tag{position:absolute;top:-26px;left:40px}
+.stepbox{width:470px;height:400px;padding:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+.arrow{width:110px;height:110px;color:var(--gold)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="phone" viewBox="0 0 64 64"><path fill="currentColor" d="M21.5 6.5c1.7-1.2 4.1-.9 5.4.8l6.2 8.3c1.2 1.6 1 3.9-.4 5.3l-3.6 3.4c2.6 5.6 6.9 10 12.4 12.6l3.5-3.6c1.4-1.4 3.7-1.6 5.3-.4l8.3 6.2c1.7 1.3 2 3.7.8 5.4l-3.3 4.7c-2.2 3.1-6.2 4.4-9.8 3.1C31.5 51.4 13.6 33.5 8.7 18.7c-1.2-3.6 0-7.6 3.1-9.8z"/></symbol>
+  <symbol id="deskphone" viewBox="0 0 64 64"><path fill="currentColor" d="M6 20c0-6 11-10 26-10s26 4 26 10v4c0 2-1.6 3-3.4 2.4l-8.2-2.6c-1.4-.4-2.4-1.8-2.4-3.3V18c-7.5-2-16.5-2-24 0v2.5c0 1.5-1 2.9-2.4 3.3l-8.2 2.6C7.6 27 6 26 6 24z"/><path fill="currentColor" d="M16 30h32l6 22c.5 2-1 4-3 4H13c-2 0-3.5-2-3-4z"/><circle cx="32" cy="42" r="8" fill="#fff" opacity=".9"/><circle cx="32" cy="42" r="3" fill="currentColor"/></symbol>
+  <symbol id="smart" viewBox="0 0 64 64"><rect x="16" y="4" width="32" height="56" rx="7" fill="none" stroke="currentColor" stroke-width="5"/><rect x="26" y="9" width="12" height="3" rx="1.5" fill="currentColor"/><circle cx="32" cy="52" r="2.6" fill="currentColor"/></symbol>
+  <symbol id="mail" viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="38" rx="7" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18l23 18 23-18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="chat" viewBox="0 0 64 64"><path d="M10 12h44a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H28l-12 10v-10h-6a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="21" cy="29" r="3.5" fill="currentColor"/><circle cx="32" cy="29" r="3.5" fill="currentColor"/><circle cx="43" cy="29" r="3.5" fill="currentColor"/></symbol>
+  <symbol id="sns" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="16" cy="32" r="7"/><circle cx="47" cy="15" r="7"/><circle cx="47" cy="49" r="7"/><path d="M22.5 28.5l18-10M22.5 35.5l18 10"/></g></symbol>
+  <symbol id="ai" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><rect x="14" y="14" width="36" height="36" rx="7"/><path d="M24 6v8M40 6v8M24 50v8M40 50v8M6 24h8M6 40h8M50 24h8M50 40h8"/></g><text x="32" y="39" text-anchor="middle" font-size="18" font-weight="900" fill="currentColor" font-family="MR,sans-serif">AI</text></symbol>
+  <symbol id="clock" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="5"/><path d="M32 18v15l10 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cal" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><rect x="8" y="12" width="48" height="44" rx="7"/><path d="M8 26h48M22 6v12M42 6v12"/></g><g fill="currentColor"><rect x="17" y="33" width="8" height="7" rx="2"/><rect x="29" y="33" width="8" height="7" rx="2"/><rect x="41" y="33" width="8" height="7" rx="2"/><rect x="17" y="44" width="8" height="7" rx="2"/><rect x="29" y="44" width="8" height="7" rx="2"/></g></symbol>
+  <symbol id="heart" viewBox="0 0 64 64"><path fill="currentColor" d="M32 56S6 41 6 22.5C6 14 12.5 8 20 8c5.2 0 9.6 2.8 12 7 2.4-4.2 6.8-7 12-7 7.5 0 14 6 14 14.5C58 41 32 56 32 56z"/></symbol>
+  <symbol id="check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="currentColor"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cross" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="currentColor"/><path d="M22 22l20 20M42 22L22 42" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="book" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M32 14c-6-5-15-6-24-5v40c9-1 18 0 24 5 6-5 15-6 24-5V9c-9-1-18 0-24 5z"/><path d="M32 14v40"/><path d="M15 22h10M15 31h10M39 22h10M39 31h10"/></g></symbol>
+  <symbol id="cloud" viewBox="0 0 64 64"><path fill="currentColor" d="M18 50c-7 0-12-5-12-11.5 0-6 4.5-10.6 10.3-11.4C17.6 18.6 24.3 12 33 12c7.6 0 13.9 5 15.9 11.9 5.8.6 9.6 5.6 9.6 11.4C58.5 43.4 53 50 46 50z"/></symbol>
+  <symbol id="bulb" viewBox="0 0 64 64"><path fill="currentColor" d="M32 4c-11 0-20 8.6-20 19.5 0 7 3.6 11.8 7.3 15.3 2 1.9 3.2 4.4 3.2 7.2h19c0-2.8 1.2-5.3 3.2-7.2 3.7-3.5 7.3-8.3 7.3-15.3C52 12.6 43 4 32 4z"/><rect x="22" y="49" width="20" height="5" rx="2.5" fill="currentColor"/><rect x="25" y="56" width="14" height="5" rx="2.5" fill="currentColor"/></symbol>
+  <symbol id="star" viewBox="0 0 64 64"><path fill="currentColor" d="M32 4l8.3 17.4 19.1 2.4-14 13.2 3.6 18.9L32 46.6 15 55.9l3.6-18.9-14-13.2 19.1-2.4z"/></symbol>
+  <symbol id="spark" viewBox="0 0 64 64"><path fill="currentColor" d="M32 2c2 15 9 22 28 30-19 8-26 15-28 30-2-15-9-22-28-30 19-8 26-15 28-30z"/></symbol>
+  <symbol id="arrowR" viewBox="0 0 64 64"><path d="M8 32h42M36 16l16 16-16 16" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="build" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="12" y="8" width="28" height="50" rx="3"/><path d="M40 24h12v34H40"/></g><g fill="currentColor"><rect x="18" y="15" width="6" height="6" rx="1"/><rect x="28" y="15" width="6" height="6" rx="1"/><rect x="18" y="27" width="6" height="6" rx="1"/><rect x="28" y="27" width="6" height="6" rx="1"/><rect x="18" y="39" width="6" height="6" rx="1"/><rect x="28" y="39" width="6" height="6" rx="1"/><rect x="22" y="49" width="8" height="9"/></g></symbol>
+  <symbol id="mute" viewBox="0 0 64 64"><use href="#phone"/><path d="M8 8l48 48" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M8 8l48 48" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="talk" viewBox="0 0 64 64"><path fill="currentColor" d="M8 10h32a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H22l-9 8v-8H8a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z"/><path fill="currentColor" opacity=".55" d="M56 24H50v10a9 9 0 0 1-9 9H28v2a5 5 0 0 0 5 5h14l9 8v-8a5 5 0 0 0 5-5V29a5 5 0 0 0-5-5z"/></symbol>
+ </defs>
+</svg>
+
+<div class="stage" id="stage">
+  <div class="blob" id="b1" style="width:520px;height:520px;left:-140px;top:540px;background:#FFD7A8"></div>
+  <div class="blob" id="b2" style="width:420px;height:420px;right:-120px;top:80px;background:#FFC9B8"></div>
+  <div class="blob" id="b3" style="width:260px;height:260px;left:760px;top:-150px;background:#FFE7A3"></div>
+  <div class="dots"></div>
+  <div class="bar" id="bar"></div>
+
+  <div class="header">
+    <div class="brand"><div class="mark"><svg class="i"><use href="#talk"/></svg></div>コミュニケーション解析 ショート講座</div>
+    <div class="steps" id="steps"></div>
+    <div class="topic"><span class="ic"><svg class="i"><use href="#phone"/></svg></span>昭和×令和 電話のマナー</div>
+  </div>
+
+  <!-- S1 タイトル -->
+  <section class="scene" data-id="s1">
+    <div class="col" style="gap:34px">
+      <div class="a" data-s="0" data-fx="pop" style="position:relative;width:260px;height:260px">
+        <div class="ring-waves" style="position:absolute;inset:0">
+          <span data-wave="0"></span><span data-wave="1"></span><span data-wave="2"></span>
+        </div>
+        <div data-loop="ring" style="position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange) 55%,var(--coral));padding:58px;color:#fff;box-shadow:0 20px 40px rgba(217,99,30,.35)">
+          <svg class="i"><use href="#phone"/></svg>
+        </div>
+      </div>
+      <div class="a center" data-s="0.4" data-fx="up">
+        <div class="h1">電話、<span style="color:var(--orange)">かける？</span><span style="color:var(--coral)">かけない？</span></div>
+      </div>
+      <div class="a row" data-s="0.9" data-fx="up" style="gap:20px">
+        <span class="chip" style="background:var(--showa)">昭和</span>
+        <span class="h3">と</span>
+        <span class="chip" style="background:var(--reiwa)">令和</span>
+        <span class="h3">の<span class="mark-hl">「礼儀」</span>のちがい</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2 昭和 vs 令和 -->
+  <section class="scene" data-id="s2">
+    <div class="row" style="gap:40px">
+      <div class="card era a" data-l="2" data-fx="left">
+        <span class="chip" style="background:var(--showa)">昭和の時代</span>
+        <div class="ico" style="background:var(--showa)" data-loop="ring"><svg class="i"><use href="#deskphone"/></svg></div>
+        <div class="quote a" data-l="2" data-d=".5" data-fx="pop" style="background:#FFF0DC;color:#A6521A">信頼関係をつくるには<br>電話が欠かせない！</div>
+        <div class="row a" data-l="3" data-fx="up" style="gap:14px;font-size:36px;font-weight:900;color:var(--deep)">
+          <span style="width:52px;height:52px;color:var(--deep)"><svg class="i"><use href="#cross"/></svg></span>電話を入れないのは失礼
+        </div>
+      </div>
+      <div class="vs a" data-l="2" data-d=".3" data-fx="pop">VS</div>
+      <div class="card era a" data-l="4" data-fx="right">
+        <span class="chip" style="background:var(--reiwa)">令和のいま</span>
+        <div class="ico row" style="background:var(--reiwa);gap:4px;padding:34px"><svg class="i"><use href="#cal"/></svg></div>
+        <div class="quote a" data-l="4" data-d=".5" data-fx="pop" style="background:#FFE6E6;color:#B53D55">相手にも都合がある</div>
+        <div class="row a" data-l="4" data-d="2.4" data-fx="up" style="gap:14px;font-size:36px;font-weight:900;color:#B53D55">
+          <span style="width:52px;height:52px;color:#B53D55"><svg class="i"><use href="#cross"/></svg></span>いきなり電話は失礼
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 説明書き -->
+  <section class="scene" data-id="s3">
+    <div class="col" style="gap:40px">
+      <div class="row a" data-s="0" data-fx="pop" style="gap:40px">
+        <div style="width:150px;height:150px;border-radius:40px;background:var(--showa);padding:30px;color:#fff"><svg class="i"><use href="#deskphone"/></svg></div>
+        <div data-loop="pulse" style="width:170px;height:170px;color:var(--coral)"><svg class="i"><use href="#heart"/></svg></div>
+        <div style="width:150px;height:150px;border-radius:40px;background:var(--reiwa);padding:30px;color:#fff"><svg class="i"><use href="#smart"/></svg></div>
+      </div>
+      <div class="a center h3" data-s=".4" data-fx="up">どちらも、相手を大切に思う<span class="mark-hl">「礼儀」</span></div>
+      <div class="card a center" data-s="2.6" data-fx="pop" style="padding:34px 70px;border:5px solid var(--gold)">
+        <div class="chip" style="background:var(--gold);margin-bottom:14px">POINT</div>
+        <div class="h2">電話に関する<span style="color:var(--deep)">価値観</span>が<br>変わってきている</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 昭和世代 -->
+  <section class="scene" data-id="s4">
+    <div class="row" style="gap:70px">
+      <div class="col a" data-s="0" data-fx="pop" style="gap:22px">
+        <div data-loop="ring" style="width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--showa));padding:62px;color:#fff;box-shadow:0 18px 36px rgba(217,99,30,.3)"><svg class="i"><use href="#deskphone"/></svg></div>
+        <span class="chip" style="background:var(--showa);font-size:36px">昭和世代のホンネ</span>
+      </div>
+      <div class="col" style="gap:26px">
+        <div class="li a" data-l="6" data-fx="right"><span class="n" style="background:var(--showa)"><svg class="i"><use href="#build"/></svg></span>仕事なら、相手先への電話は<span style="color:var(--deep)">当然</span></div>
+        <div class="li a" data-l="7" data-fx="right"><span class="n" style="background:var(--showa)"><svg class="i"><use href="#heart"/></svg></span>お礼の電話で<span style="color:var(--deep)">関係をつなぎたい</span></div>
+        <div class="li a" data-l="7" data-d="3.4" data-fx="right"><span class="n" style="background:var(--showa)"><svg class="i"><use href="#phone"/></svg></span>何かあれば<span style="color:var(--deep)">すぐ電話で確認</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 若手 -->
+  <section class="scene" data-id="s5">
+    <div class="row" style="gap:70px">
+      <div class="col a" data-s="0" data-fx="pop" style="gap:22px">
+        <div style="position:relative;width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,#F7A08F,var(--reiwa));padding:62px;color:#fff;box-shadow:0 18px 36px rgba(233,96,122,.3)">
+          <svg class="i"><use href="#smart"/></svg>
+          <div data-loop="float" style="position:absolute;right:-10px;top:-6px;width:96px;height:96px;border-radius:50%;background:#fff;padding:16px;color:var(--reiwa);box-shadow:0 8px 18px rgba(0,0,0,.1)"><svg class="i"><use href="#clock"/></svg></div>
+        </div>
+        <span class="chip" style="background:var(--reiwa);font-size:36px">若手社員のホンネ</span>
+      </div>
+      <div class="col" style="gap:26px">
+        <div class="li a" data-l="8" data-fx="right"><span class="n" style="background:var(--reiwa)"><svg class="i"><use href="#mute"/></svg></span>なかなか客先に<span style="color:#C8435E">電話をかけない</span></div>
+        <div class="li a" data-l="9" data-fx="right"><span class="n" style="background:var(--reiwa)"><svg class="i"><use href="#cal"/></svg></span>相手の<span style="color:#C8435E">都合</span>を考えたい</div>
+        <div class="li a" data-l="9" data-d="2.2" data-fx="right"><span class="n" style="background:var(--reiwa)"><svg class="i"><use href="#cloud"/></svg></span>いきなりコールは<span style="color:#C8435E">失礼</span>かも…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 モヤモヤ -->
+  <section class="scene" data-id="s6">
+    <div class="col" style="gap:20px">
+      <div class="a" data-s="0" data-fx="pop" style="position:relative;width:560px;height:400px">
+        <div data-loop="float" style="position:absolute;left:40px;top:30px;width:480px;height:340px;color:#F3C7A6"><svg class="i"><use href="#cloud"/></svg></div>
+        <div data-loop="float2" style="position:absolute;left:0;top:0;width:170px;height:120px;color:#F8D9BF"><svg class="i"><use href="#cloud"/></svg></div>
+        <div data-loop="float2" style="position:absolute;right:0;top:40px;width:140px;height:100px;color:#F8D9BF"><svg class="i"><use href="#cloud"/></svg></div>
+        <div style="position:absolute;inset:0;display:grid;place-items:center;padding-top:60px">
+          <div style="font-size:110px;font-weight:900;color:var(--brown2);letter-spacing:.04em;white-space:nowrap">モヤモヤ…</div>
+        </div>
+        <div class="a" data-s="1.2" data-fx="pop" style="position:absolute;right:30px;top:-10px;width:120px;height:120px;border-radius:50%;background:var(--coral);color:#fff;font-size:84px;font-weight:900;display:grid;place-items:center">?</div>
+      </div>
+      <div class="a h3 center" data-s="1.6" data-fx="up">「なんで電話しないの？」と<span class="mark-hl">感じたことはありませんか？</span></div>
+    </div>
+  </section>
+
+  <!-- S7 説明書き 2派 -->
+  <section class="scene" data-id="s7">
+    <div class="col" style="gap:36px">
+      <div class="row" style="gap:50px">
+        <div class="card badge a" data-l="11" data-fx="left" style="border-color:#FFD9B0">
+          <div style="width:120px;height:120px;border-radius:32px;background:var(--showa);padding:24px;color:#fff"><svg class="i"><use href="#deskphone"/></svg></div>
+          <div class="h3">「電話は<span style="color:var(--deep)">関係性を築く基本</span>」</div>
+          <span class="chip" style="background:var(--showa)">派</span>
+        </div>
+        <div class="card badge a" data-l="12" data-fx="right" style="border-color:#FBD0D7">
+          <div style="width:120px;height:120px;border-radius:32px;background:var(--reiwa);padding:24px;color:#fff"><svg class="i"><use href="#smart"/></svg></div>
+          <div class="h3">「いきなり電話して<br><span style="color:#C8435E">失礼と思われたくない</span>」</div>
+          <span class="chip" style="background:var(--reiwa)">派</span>
+        </div>
+      </div>
+      <div class="a row" data-l="13" data-fx="pop" style="gap:20px;background:#fff;padding:20px 50px;border-radius:999px;box-shadow:0 10px 24px rgba(150,80,30,.14)">
+        <span style="width:60px;height:60px;color:var(--gold)"><svg class="i"><use href="#bulb"/></svg></span>
+        <span class="h3">ちがうのは<span class="mark-hl" style="color:var(--deep)">「感覚」</span>だけ。どちらも悪くない！</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8 行動喚起 -->
+  <section class="scene" data-id="s8">
+    <div class="row" style="gap:50px">
+      <div class="card stepbox a" data-l="14" data-fx="left" style="opacity:.95">
+        <div style="width:120px;height:120px;color:#C9A88C"><svg class="i"><use href="#cross"/></svg></div>
+        <div class="h3" style="color:var(--brown2)">感覚のちがいを<br>責め合う</div>
+      </div>
+      <div class="arrow a" data-l="15" data-fx="pop"><svg class="i"><use href="#arrowR"/></svg></div>
+      <div class="card stepbox a" data-l="15" data-d=".3" data-fx="pop" style="border:6px solid var(--gold);width:780px;height:470px">
+        <div data-loop="pulse" style="width:150px;height:150px;border-radius:40px;background:linear-gradient(135deg,var(--gold),var(--orange));padding:30px;color:#fff"><svg class="i"><use href="#book"/></svg></div>
+        <div class="h2" style="white-space:nowrap">前もって<br><span style="color:var(--deep)">「電話のルール」</span>を<br>決めておく</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9 ルール例 -->
+  <section class="scene" data-id="s9">
+    <div class="row" style="gap:56px">
+      <div class="card rulecard a" data-l="16" data-fx="up">
+        <span class="chip tag" style="background:var(--orange)">ルール例 1</span>
+        <div class="row" style="gap:26px;margin-top:20px">
+          <div style="width:120px;height:120px;color:var(--coral)"><svg class="i"><use href="#heart"/></svg></div>
+          <div style="width:70px;height:70px;color:var(--gold)"><svg class="i"><use href="#arrowR"/></svg></div>
+          <div data-loop="ring" style="width:140px;height:140px;border-radius:40px;background:var(--orange);padding:30px;color:#fff"><svg class="i"><use href="#phone"/></svg></div>
+        </div>
+        <div class="h2 center">お礼は<span style="color:var(--deep)">電話</span>で</div>
+        <div class="p center" style="color:var(--brown2)">気持ちは直接、声で伝えたい</div>
+      </div>
+      <div class="card rulecard a" data-l="17" data-fx="up">
+        <span class="chip tag" style="background:var(--coral)">ルール例 2</span>
+        <div class="row" style="gap:26px;margin-top:20px">
+          <div style="width:120px;height:120px;color:var(--brown2)"><svg class="i"><use href="#cal"/></svg></div>
+          <div style="width:70px;height:70px;color:var(--gold)"><svg class="i"><use href="#arrowR"/></svg></div>
+          <div data-loop="float" style="width:140px;height:140px;border-radius:40px;background:var(--coral);padding:30px;color:#fff"><svg class="i"><use href="#mail"/></svg></div>
+        </div>
+        <div class="h2 center"><span style="color:#C8435E">メール</span>で</div>
+        <div class="p center" style="color:var(--brown2)">問い合わせ・打ち合わせのリマインド</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10 ツール -->
+  <section class="scene" data-id="s10">
+    <div class="col" style="gap:40px">
+      <div class="a h2 center" data-l="18" data-fx="up">電話を<span style="color:var(--deep)">「する・しない」</span>の問題ではない</div>
+      <div class="row" style="gap:30px">
+        <div class="card tool a" data-l="19" data-d="0" data-fx="pop"><div class="ti" style="background:var(--orange)"><svg class="i"><use href="#phone"/></svg></div>電話</div>
+        <div class="card tool a" data-l="19" data-d=".7" data-fx="pop"><div class="ti" style="background:var(--coral)"><svg class="i"><use href="#mail"/></svg></div>メール</div>
+        <div class="card tool a" data-l="19" data-d="1.4" data-fx="pop"><div class="ti" style="background:var(--gold)"><svg class="i"><use href="#sns"/></svg></div>SNS</div>
+        <div class="card tool a" data-l="19" data-d="2.1" data-fx="pop"><div class="ti" style="background:#E4774A"><svg class="i"><use href="#chat"/></svg></div>チャット</div>
+        <div class="card tool a" data-l="19" data-d="2.8" data-fx="pop"><div class="ti" style="background:linear-gradient(135deg,var(--reiwa),var(--orange))"><svg class="i"><use href="#ai"/></svg></div>AI</div>
+      </div>
+      <div class="a row" data-l="19" data-d="4.2" data-fx="up" style="gap:20px;background:linear-gradient(90deg,var(--orange),var(--coral));color:#fff;padding:20px 54px;border-radius:999px;box-shadow:0 12px 26px rgba(240,107,91,.3)">
+        <span style="width:58px;height:58px"><svg class="i"><use href="#talk"/></svg></span>
+        <span class="h3" style="color:#fff">職場で「どう使うか」をみんなで話し合おう！</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11 まとめ -->
+  <section class="scene" data-id="s11">
+    <div class="col" style="gap:30px">
+      <span class="chip a" data-s="0" data-fx="pop" style="background:linear-gradient(90deg,var(--gold),var(--orange));font-size:38px;padding:10px 40px">まとめ</span>
+      <div class="row" style="gap:26px">
+        <div class="card stepbox a" data-l="20" data-fx="up" style="width:450px;height:360px">
+          <div style="width:110px;height:110px;color:#C9A88C"><svg class="i"><use href="#cross"/></svg></div>
+          <div class="h3">感覚や常識を<br>押しつけ合う</div>
+        </div>
+        <div class="arrow a" data-l="21" data-fx="pop" style="width:90px;height:90px"><svg class="i"><use href="#arrowR"/></svg></div>
+        <div class="card stepbox a" data-l="21" data-d=".2" data-fx="up" style="width:450px;height:360px;border:6px solid var(--gold)">
+          <div style="width:110px;height:110px;border-radius:30px;background:var(--orange);padding:22px;color:#fff"><svg class="i"><use href="#book"/></svg></div>
+          <div class="h3">ツールの使い方と<br><span style="color:var(--deep)">ルールを決める</span></div>
+        </div>
+        <div class="arrow a" data-l="22" data-fx="pop" style="width:90px;height:90px"><svg class="i"><use href="#arrowR"/></svg></div>
+        <div class="card stepbox a" data-l="22" data-d=".2" data-fx="pop" style="width:450px;height:360px;background:linear-gradient(135deg,#FFF3D6,#FFE0CF);border:6px solid #fff">
+          <div data-loop="spin" style="width:120px;height:120px;color:var(--gold)"><svg class="i"><use href="#spark"/></svg></div>
+          <div class="h3">モヤモヤが<br><span style="color:var(--coral);font-size:56px">ぐっと減る！</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S12 エンディング -->
+  <section class="scene" data-id="s12">
+    <div class="col" style="gap:30px">
+      <div class="row a" data-s="0" data-fx="pop" style="gap:30px">
+        <div data-loop="float" style="width:120px;height:120px;border-radius:34px;background:var(--showa);padding:24px;color:#fff"><svg class="i"><use href="#deskphone"/></svg></div>
+        <div data-loop="pulse" style="width:150px;height:150px;color:var(--coral)"><svg class="i"><use href="#heart"/></svg></div>
+        <div data-loop="float2" style="width:120px;height:120px;border-radius:34px;background:var(--reiwa);padding:24px;color:#fff"><svg class="i"><use href="#smart"/></svg></div>
+      </div>
+      <div class="a h1 center" data-s=".4" data-fx="up" style="font-size:84px">世代のちがいを、<span style="color:var(--deep)">チームの力</span>に。</div>
+      <div class="a p center" data-s="1.2" data-fx="up" style="color:var(--brown2);font-size:40px">ルールを決めて、気持ちよく働ける職場へ</div>
+      <div class="a row" data-s="2.2" data-fx="pop" style="gap:18px">
+        <span style="width:50px;height:50px;color:var(--gold)" data-loop="spin"><svg class="i"><use href="#star"/></svg></span>
+        <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--coral));font-size:34px;padding:12px 40px">まずは今週、チームで話してみよう！</span>
+        <span style="width:50px;height:50px;color:var(--gold)" data-loop="spin"><svg class="i"><use href="#star"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="sub" id="sub"></div>
+  <div id="credit" style="position:absolute;right:24px;bottom:8px;font-size:16px;color:#B89478;font-weight:500;z-index:9;opacity:0">音声合成: Open JTalk / HTS voice "Mei" (Nagoya Institute of Technology, CC BY 3.0)</div>
+</div>
+
+<script>
+const TL = window.TL;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-x,3);
+const easeBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+
+const steps=document.getElementById('steps');
+TL.parts.forEach((p,i)=>{const d=document.createElement('div');d.className='step';d.innerHTML=`<b>${i+1}</b>${p}`;steps.appendChild(d)});
+
+const scenes=[...document.querySelectorAll('.scene')].map(el=>{
+  const s=TL.scenes.find(x=>x.id===el.dataset.id);
+  return {el,s,items:[...el.querySelectorAll('.a')].map(a=>{
+    let at;
+    if(a.dataset.l!==undefined){ // data-l は 1始まりの通し番号
+      at=TL.lines[+a.dataset.l-1].start;
+    } else at=s.start+(+a.dataset.s||0);
+    at+= +(a.dataset.d||0);
+    return {a,at,fx:a.dataset.fx||'fade'};
+  }),loops:[...el.querySelectorAll('[data-loop]')],waves:[...el.querySelectorAll('[data-wave]')]};
+});
+
+function render(t){
+  document.getElementById('bar').style.width=(100*t/TL.duration)+'%';
+  ['b1','b2','b3'].forEach((id,k)=>{document.getElementById(id).style.transform=
+    `translate(${Math.sin(t*.25+k)*30}px,${Math.cos(t*.2+k*2)*24}px) scale(${1+Math.sin(t*.3+k)*.05})`});
+  // 現在のシーン
+  let cur=0;
+  scenes.forEach((sc,i)=>{ if(t>=sc.s.start-0.5) cur=i; });
+  const part=scenes[cur].s.part;
+  [...steps.children].forEach((d,i)=>{d.className='step'+(i===part?' on':i<part?' done':'')});
+  scenes.forEach((sc,i)=>{
+    const st=sc.s.start-0.5;
+    const en=i<scenes.length-1?scenes[i+1].s.start-0.5:TL.duration+10;
+    const fin=clamp((t-st)/0.5), fout=clamp((en-t)/0.4);
+    const v=Math.min(fin,fout);
+    sc.el.style.opacity=v;
+    sc.el.style.display=v<=0?'none':'flex';
+    sc.el.style.transform=`scale(${0.97+0.03*easeOut(fin)}) translateY(${(1-fout)*-20}px)`;
+    if(v<=0) return;
+    sc.items.forEach(({a,at,fx})=>{
+      const p=clamp((t-at)/0.6);
+      const e=easeOut(p), b=easeBack(p);
+      let tr='';
+      if(fx==='pop') tr=`scale(${0.5+0.5*b})`;
+      else if(fx==='up') tr=`translateY(${(1-e)*50}px)`;
+      else if(fx==='left') tr=`translateX(${(1-e)*-120}px)`;
+      else if(fx==='right') tr=`translateX(${(1-e)*120}px)`;
+      a.style.opacity=clamp(p*1.6);
+      a.style.transform=tr;
+    });
+    sc.loops.forEach(l=>{
+      const k=l.dataset.loop;
+      if(k==='ring'){const ph=(t%2.2);const r=ph<0.8?Math.sin(ph*40)*8*(1-ph/0.8):0;l.style.transform=`rotate(${r}deg)`}
+      if(k==='pulse') l.style.transform=`scale(${1+0.06*Math.sin(t*4)})`;
+      if(k==='float') l.style.transform=`translateY(${Math.sin(t*2)*10}px)`;
+      if(k==='float2') l.style.transform=`translateY(${Math.sin(t*2.4+1.5)*12}px)`;
+      if(k==='spin') l.style.transform=`rotate(${t*40}deg)`;
+    });
+    sc.waves.forEach(w=>{
+      const ph=((t-sc.s.start)*0.7+(+w.dataset.wave)/3)%1;
+      const s=260+ph*220;
+      w.style.width=w.style.height=s+'px';
+      w.style.left=w.style.top=(130-s/2)+'px';
+      w.style.opacity=(1-ph)*0.5;
+    });
+  });
+  // 字幕
+  const sub=document.getElementById('sub');
+  const ln=TL.lines.find(l=>t>=l.start-0.1&&t<l.end+0.35);
+  if(ln){ if(sub.dataset.i!=ln.i){sub.textContent=ln.text;sub.dataset.i=ln.i}
+    sub.style.opacity=clamp((t-ln.start+0.1)/0.15)*clamp((ln.end+0.35-t)/0.15);
+  } else sub.style.opacity=0;
+  document.getElementById('credit').style.opacity=t>TL.lines.at(-1).start?clamp((t-TL.lines.at(-1).start)/0.5):0;
+}
+window.render=render;
+render(0);
+</script>
+</body>
+</html>
